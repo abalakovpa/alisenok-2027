@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0f3d28" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="В этой ночи спрятано несколько тёплых мгновений и один особенный подарок для тебя." />
+    <title>С Новым годом, Алисёнок</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://abalakovpa.github.io/alisenok-2027/" />
+    <meta property="og:title" content="С Новым годом, Алисёнок" />
+    <meta property="og:description" content="В этой ночи спрятано несколько тёплых мгновений и один особенный подарок для тебя." />
+    <meta property="og:image" content="https://abalakovpa.github.io/alisenok-2027/assets/red-goat-2027.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="С Новым годом, Алисёнок" />
+    <meta name="twitter:description" content="В этой ночи спрятано несколько тёплых мгновений и один особенный подарок для тебя." />
+    <meta name="twitter:image" content="https://abalakovpa.github.io/alisenok-2027/assets/red-goat-2027.jpg" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f3d28'/%3E%3Cpath d='M16 4l2.8 9.2L28 16l-9.2 2.8L16 28l-2.8-9.2L4 16l9.2-2.8L16 4z' fill='%23f4ebd8'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:ital,wght@0,400;0,500;1,400&family=Marck+Script&family=Prata&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/scenes.css" />
+  </head>
+  <body>
+    <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
+    <div class="print-grain" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <header class="editorial-bar" id="editorialBar">
+        <div class="editorial-bar-row">
+          <button
+            type="button"
+            class="back-icon-btn"
+            id="backBtn"
+            aria-label="Вернуться на предыдущий экран"
+            hidden
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="sound-text-btn"
+            id="soundToggle"
+            aria-label="Включить звук"
+            aria-pressed="false"
+          >
+            ЗВУК
+          </button>
+        </div>
+
+        <div class="progress-hairline" id="progressBar" data-hidden="true" aria-label="Прогресс поздравления">
+          <span class="progress-segment" data-step="1"></span>
+          <span class="progress-segment" data-step="2"></span>
+          <span class="progress-segment" data-step="3"></span>
+          <span class="progress-segment" data-step="4"></span>
+        </div>
+      </header>
+
+      <main class="stage">
+        <!-- Сцена 0: Обложка (Символ 2027) -->
+        <section
+          class="scene scene-cover is-active"
+          id="scene-0"
+          data-scene="0"
+          aria-labelledby="coverYear"
+        >
+          <img
+            class="scene-bg-art scene-bg-cover"
+            src="./assets/red-goat-2027.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="cover-top-scrim" aria-hidden="true"></div>
+
+          <div class="cover-inner">
+            <div class="cover-headline-block">
+              <div class="mask-clip">
+                <h1 class="cover-year reveal-line" id="coverYear">2027</h1>
+              </div>
+
+              <p class="cover-script" id="introTitle">
+                <span class="cover-script-line" id="coverScriptLine1">С Новым годом,</span>
+                <span class="cover-script-line" id="coverScriptLine2">Алисёнок</span>
+              </p>
+
+              <p class="cover-subtitle" id="introSubtitle"></p>
+            </div>
+
+            <div class="cover-scrim">
+              <div class="cover-actions">
+                <button type="button" class="btn btn-cream" id="startWithSound">
+                  <span id="startWithSoundLabel">Открыть сказку</span>
+                </button>
+                <div class="cover-secondary-row">
+                  <button type="button" class="btn-quiet-link" id="startSilent">
+                    <span id="startSilentLabel">Без звука</span>
+                  </button>
+                  <button type="button" class="btn-quiet-link return-shortcut" id="returnToCert">
+                    К моему сертификату
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 1: Полноэкранное замёрзшее стекло -->
+        <section
+          class="scene scene-frost"
+          id="scene-1"
+          data-scene="1"
+          aria-label="Замёрзшее окно"
+          aria-hidden="true"
+          inert
+        >
+          <img class="frost-photo" id="frostPhoto" src="./assets/photo-window.jpg" alt="" />
+          <canvas class="frost-canvas" id="frostCanvas" aria-label="Слой инея на стекле"></canvas>
+
+          <div class="frost-top-stack">
+            <div class="frost-top-pill" id="frostTopPill">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11" />
+              </svg>
+              <span id="frostHintText">Согрей стекло пальцем</span>
+            </div>
+
+            <div class="frost-meter" aria-hidden="true">
+              <div class="frost-meter-fill" id="frostMeterFill"></div>
+            </div>
+          </div>
+
+          <button type="button" class="sr-only frost-sr-skip" id="frostMeltBtn">
+            Растопить иней
+          </button>
+
+          <div class="frost-bottom-scrim" id="frostBottomScrim">
+            <p class="frost-greeting" id="frostGreeting"></p>
+            <div class="scene-action" id="frostAction">
+              <button type="button" class="btn btn-cream" id="toGarlandBtn">
+                <span id="toGarlandLabel">К огонькам</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 2: Хвойный фон + стеклянные огоньки + крупная стопка полароидов -->
+        <section
+          class="scene scene-garland"
+          id="scene-2"
+          data-scene="2"
+          aria-label="Гирлянда воспоминаний"
+          aria-hidden="true"
+          inert
+        >
+          <img
+            class="scene-bg-art scene-bg-garland"
+            src="./assets/garland-bg.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          <div class="garland-vignette" aria-hidden="true"></div>
+
+          <div class="garland-inner">
+            <div class="garland-stage" id="garlandStage" aria-hidden="true">
+              <svg
+                class="garland-wire"
+                viewBox="0 0 380 86"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M-6 12 Q190 54 386 12"
+                  stroke="#092317"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M-6 12 Q190 54 386 12"
+                  stroke="#255e43"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <div class="bulb-item" data-bulb-index="0">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+              <div class="bulb-item" data-bulb-index="1">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+              <div class="bulb-item" data-bulb-index="2">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+              <div class="bulb-item" data-bulb-index="3">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+              <div class="bulb-item" data-bulb-index="4">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+              <div class="bulb-item" data-bulb-index="5">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+              <div class="bulb-item" data-bulb-index="6">
+                <img class="bulb-img bulb-img-off" src="./assets/bulb-off.svg" alt="" />
+                <img class="bulb-img bulb-img-on" src="./assets/bulb-on.svg" alt="" />
+              </div>
+            </div>
+
+            <div class="polaroid-stack" id="polaroidStack">
+              <div class="polaroid-back polaroid-back-2" aria-hidden="true"></div>
+
+              <!-- Живая следующая карточка под верхней (проявляется во время свайпа) -->
+              <article class="polaroid-next" id="polaroidNext" aria-hidden="true">
+                <div class="memory-photo-wrap">
+                  <img class="memory-photo" id="memoryPhotoNext" src="./assets/memory-1.jpg" alt="" />
+                </div>
+                <h2 class="memory-title" id="memoryTitleNext"></h2>
+                <p class="memory-caption" id="memoryCaptionNext"></p>
+              </article>
+
+              <article
+                class="polaroid-front is-cover"
+                id="polaroidFront"
+                tabindex="0"
+                aria-roledescription="карусель воспоминаний"
+                aria-label="Смахните карточку в сторону или используйте клавиши со стрелками"
+              >
+                <!-- Обложка стопки до первого свайпа -->
+                <div class="polaroid-cover-face" id="polaroidCoverFace">
+                  <div class="polaroid-cover-frame">
+                    <svg
+                      class="polaroid-cover-ornament"
+                      viewBox="0 0 48 48"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="7" y="15" width="34" height="23" rx="4.5" />
+                      <path d="M16 15l2.5-5h11l2.5 5" />
+                      <circle cx="24" cy="26.5" r="6.5" />
+                      <circle cx="24" cy="26.5" r="2" />
+                      <circle cx="34.5" cy="20" r="1.3" />
+                    </svg>
+                  </div>
+                  <h2 class="memory-title" id="polaroidCoverTitle">Наши 7 моментов</h2>
+                  <p class="memory-caption" id="polaroidCoverHint">
+                    Смахни карточку в сторону →
+                  </p>
+                </div>
+
+                <!-- Лицевая сторона с реальным фото -->
+                <div class="polaroid-photo-face" id="polaroidPhotoFace" hidden>
+                  <div class="memory-photo-wrap">
+                    <img class="memory-photo" id="memoryPhoto" src="./assets/memory-1.jpg" alt="" />
+                  </div>
+                  <h2 class="memory-title" id="memoryTitle"></h2>
+                  <p class="memory-caption" id="memoryCaption"></p>
+                </div>
+              </article>
+            </div>
+
+            <div class="garland-bottom">
+              <p class="garland-progress-text" id="garlandProgressText" aria-live="polite">
+                Открыто 0 из 7
+              </p>
+
+              <div class="scene-action" id="garlandAction">
+                <button type="button" class="btn btn-cream" id="toStarBtn">
+                  <span id="toStarLabel">Посмотреть на небо</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 3: Звёздное зимнее небо + падающая звезда и письмо -->
+        <section
+          class="scene scene-star"
+          id="scene-3"
+          data-scene="3"
+          aria-label="Ночное небо и поздравление"
+          aria-hidden="true"
+          inert
+        >
+          <img
+            class="scene-bg-art scene-bg-sky"
+            src="./assets/starry-night-sky.jpg"
+            alt=""
+            aria-hidden="true"
+          />
+          <canvas
+            class="star-sky-canvas"
+            id="starSkyCanvas"
+            tabindex="0"
+            role="button"
+            aria-label="Поймать падающую звезду на ночном небе"
+          ></canvas>
+
+          <div class="star-inner">
+            <div class="star-sky-stage" id="skyArea">
+              <p class="star-calm-prompt" id="starPrompt">
+                Поймай падающую звезду и загадай желание
+              </p>
+
+              <div class="sky-fallback" id="skyFallbackWrap">
+                <button type="button" class="btn btn-cream-outline" id="starFallbackBtn">
+                  Загадать желание
+                </button>
+              </div>
+            </div>
+
+            <article class="letter-card" id="letterCard" aria-live="polite">
+              <svg
+                class="letter-ornament"
+                viewBox="0 0 36 36"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 4l2.8 9.2L30 16l-9.2 2.8L18 28l-2.8-9.2L6 16l9.2-2.8L18 4z" />
+                <circle cx="29" cy="7" r="1.4" fill="currentColor" stroke="none" />
+              </svg>
+              <h2 class="letter-title" id="letterTitle"></h2>
+              <div class="letter-body" id="letterBody"></div>
+              <p class="letter-signature" id="letterSignature"></p>
+            </article>
+
+            <div class="scene-action" id="starAction">
+              <button type="button" class="btn btn-cream" id="toGiftBtn">
+                <span id="toGiftLabel">Открыть подарок</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Сцена 4: Бархатный подарок в венке и 3-этапный сертификат -->
+        <section
+          class="scene scene-gift"
+          id="scene-4"
+          data-scene="4"
+          aria-label="Новогодний подарок"
+          aria-hidden="true"
+          inert
+        >
+          <div class="gift-backdrop" id="giftBackdrop">
+            <div class="gift-open-glow" aria-hidden="true"></div>
+            <img
+              class="gift-photo gift-photo-closed"
+              src="./assets/gift-wreath-closed.jpg"
+              alt="Бархатная коробка с алой лентой в хвойном венке"
+            />
+            <img
+              class="gift-photo gift-photo-open"
+              src="./assets/gift-wreath-open.jpg"
+              alt=""
+              onerror="this.style.display='none'"
+              aria-hidden="true"
+            />
+            <div class="gift-backdrop-scrim" aria-hidden="true"></div>
+          </div>
+
+          <!-- Этап 4.0: Завязанный подарок -->
+          <div class="gift-wrap-view" id="giftWrapView">
+            <div class="mask-clip">
+              <h2 class="gift-heading reveal-line" id="giftHeading">Для тебя</h2>
+            </div>
+
+            <button
+              type="button"
+              class="parcel-bow-btn"
+              id="ribbonBowBtn"
+              aria-label="Открыть подарок"
+            ></button>
+          </div>
+
+          <!-- Этапы 4.1 – 4.3: Раскрытый сертификат -->
+          <div class="gift-unlocked-view" id="giftUnlockedView">
+            <div class="gift-tabs" role="tablist" aria-label="Разделы подарка">
+              <button
+                type="button"
+                class="gift-tab"
+                role="tab"
+                id="tab-personal"
+                data-gift-tab="personal"
+                aria-controls="panel-personal"
+                aria-selected="true"
+              >
+                От меня
+              </button>
+              <button
+                type="button"
+                class="gift-tab"
+                role="tab"
+                id="tab-teacher"
+                data-gift-tab="teacher"
+                aria-controls="panel-teacher"
+                aria-selected="false"
+              >
+                Сертификат
+              </button>
+              <button
+                type="button"
+                class="gift-tab"
+                role="tab"
+                id="tab-contact"
+                data-gift-tab="contact"
+                aria-controls="panel-contact"
+                aria-selected="false"
+              >
+                Записаться
+              </button>
+            </div>
+
+            <!-- 4.1 Именной кремовый сертификат -->
+            <div
+              class="gift-panel is-active"
+              role="tabpanel"
+              id="panel-personal"
+              aria-labelledby="tab-personal"
+            >
+              <article class="personal-cert">
+                <div class="personal-cert-inner">
+                  <svg
+                    class="cert-velvet-bow"
+                    viewBox="0 0 88 88"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M44 40 C31 15 9 18 14 36 C18 49 33 45 44 41 Z"
+                      fill="var(--velvet-red)"
+                      stroke="var(--velvet-red-deep)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M44 40 C57 15 79 18 74 36 C70 49 55 45 44 41 Z"
+                      fill="var(--velvet-red)"
+                      stroke="var(--velvet-red-deep)"
+                      stroke-width="1.6"
+                    />
+                    <path d="M40 44 L23 76 L35 70 L43 48 Z" fill="var(--velvet-red-deep)" />
+                    <path d="M48 44 L65 76 L53 70 L45 48 Z" fill="var(--velvet-red-deep)" />
+                    <rect
+                      x="36"
+                      y="33"
+                      width="16"
+                      height="15"
+                      rx="6"
+                      fill="var(--velvet-red)"
+                      stroke="var(--velvet-red-deep)"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+
+                  <p class="cert-label" id="personalCertBrand">ПОДАРОЧНЫЙ СЕРТИФИКАТ</p>
+                  <h2 class="cert-title" id="personalCertTitle">Вокал</h2>
+                  <p class="cert-recipient" id="personalCertRecipient">для Алисы</p>
+
+                  <p class="cert-dedication" id="personalCertDedication"></p>
+                  <p class="cert-from" id="personalCertFrom">с любовью, Паша</p>
+                </div>
+              </article>
+
+              <button type="button" class="btn btn-cream" id="toTeacherCertBtn">
+                <span id="toTeacherCertLabel">Сертификат преподавателя</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- 4.2 Оригинальный сертификат преподавателя -->
+            <div
+              class="gift-panel"
+              role="tabpanel"
+              id="panel-teacher"
+              aria-labelledby="tab-teacher"
+            >
+              <div class="teacher-cert-card">
+                <h2 class="teacher-cert-heading" id="teacherCertHeading">Оригинальный сертификат</h2>
+
+                <button
+                  type="button"
+                  class="teacher-cert-trigger"
+                  id="zoomTeacherCertBtn"
+                  aria-label="Увеличить сертификат"
+                >
+                  <img
+                    class="teacher-cert-img"
+                    id="teacherCertImg"
+                    src="./assets/teacher-certificate.jpg"
+                    alt="Сертификат от преподавателя вокала Елены Зуевой"
+                  />
+                </button>
+
+                <div class="cert-actions-row">
+                  <a
+                    class="btn btn-cream-outline"
+                    id="downloadCertLink"
+                    href="./assets/teacher-certificate.jpg"
+                    download="sertifikat-vokal-elena.jpg"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 3v12M7 10l5 5 5-5M5 20h14" />
+                    </svg>
+                    <span id="downloadCertLabel">Сохранить картинку</span>
+                  </a>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-cream" id="toContactBtn">
+                <span id="toContactLabel">Как записаться</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- 4.3 Контакт преподавателя и Telegram -->
+            <div
+              class="gift-panel"
+              role="tabpanel"
+              id="panel-contact"
+              aria-labelledby="tab-contact"
+            >
+              <div class="contact-card">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="transform: translateX(-1px);">
+                    <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z" />
+                  </svg>
+                </div>
+
+                <h2 class="contact-heading" id="contactHeading">Запись на занятие</h2>
+                <p class="contact-teacher" id="contactTeacherName"></p>
+                <div class="contact-meta-row">
+                  <span class="contact-handle" id="contactHandle"></span>
+                  <a class="contact-phone" id="contactPhone" href="tel:+79827456509" hidden></a>
+                </div>
+                <p class="contact-instruction" id="contactInstruction"></p>
+
+                <div class="contact-preview-box">
+                  <span class="contact-preview-label">Текст подставится автоматически:</span>
+                  <p class="contact-preview-text" id="contactPreviewText"></p>
+                </div>
+
+                <div class="contact-actions">
+                  <a
+                    class="btn btn-cream"
+                    id="telegramLinkBtn"
+                    href="https://t.me/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span id="telegramBtnLabel">Написать в Telegram</span>
+                  </a>
+
+                  <button type="button" class="btn btn-cream-outline" id="copyContactBtn">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span id="copyBtnLabel">Скопировать контакт</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-quiet-link" id="restartStoryBtn">
+                Пройти сказку заново
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Увеличенный просмотр сертификата преподавателя -->
+    <div class="lightbox" id="certLightbox" role="dialog" aria-modal="true" aria-label="Увеличенный сертификат">
+      <div class="lightbox-inner">
+        <button
+          type="button"
+          class="lightbox-close-btn"
+          id="closeLightboxBtn"
+          aria-label="Закрыть просмотр"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+        <img class="lightbox-img" id="lightboxImg" src="./assets/teacher-certificate.jpg" alt="" />
+      </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

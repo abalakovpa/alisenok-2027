@@ -1,0 +1,68 @@
+/* =========================================================
+   Дизайн-токены: коллекционная постерная серия (V3)
+   Глубокий хвойный зелёный, тёплый крем, алый бархат, золото
+   ========================================================= */
+
+:root {
+  /* Хвойно-зелёные поля */
+  --green-950: #071e15;
+  --green-900: #0b2d1e;
+  --green-800: #0f3d28;
+  --green-700: #164f34;
+
+  /* Точные тона фонов сгенерированных студийных сцен (обновляются по семплам) */
+  --bg-cover: #0a1e15;
+  --bg-garland: #091412;
+  --bg-sky: #090b0e;
+  --bg-gift: #0a1813;
+
+  /* Кремовые поверхности и типографика */
+  --cream-100: #f4ebd8;
+  --cream-200: #e9dcc2;
+  --cream-300: #d2c5aa;
+  --cream-line: rgba(244, 235, 216, 0.2);
+  --cream-border: rgba(244, 235, 216, 0.34);
+
+  /* Чернила на кремовой бумаге */
+  --ink-green: #123222;
+  --ink-green-muted: #3a5a49;
+  --line-on-cream: rgba(18, 50, 34, 0.18);
+
+  /* Акценты: алый бархат и золото */
+  --velvet-red: #a3162a;
+  --velvet-red-deep: #7c101f;
+  --bell-gold: #d6a645;
+  --gold-soft: #f0d58f;
+
+  /* Тени с реальным смещением */
+  --shadow-poster: 0 22px 48px -14px rgba(4, 15, 10, 0.65), 0 6px 16px -6px rgba(4, 15, 10, 0.45);
+  --shadow-polaroid: 0 20px 44px -12px rgba(4, 15, 10, 0.62), 0 4px 12px -4px rgba(4, 15, 10, 0.36);
+  --shadow-pill: 0 12px 28px -10px rgba(4, 15, 10, 0.52);
+
+  /* Типографический стек: только 3 нативно-кириллических шрифта */
+  --font-display: 'Prata', Georgia, 'Times New Roman', serif;
+  --font-script: 'Marck Script', cursive;
+  --font-ui: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Геометрия постерной колонки */
+  --stage-max: 440px;
+  --gutter: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Кривые и длительности (emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --dur-press: 160ms;
+  --dur-fast: 180ms;
+  --dur-medium: 260ms;
+  --dur-scene: 360ms;
+  --dur-reveal: 520ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
